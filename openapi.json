@@ -1,31 +1,23 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.0.0",
   "info": {
-    "title": "Tasks API",
+    "title": "Task Management API",
     "version": "1.0.0",
-    "description": "A simple CRUD API for managing tasks."
+    "description": "A simple task management API"
   },
   "servers": [
     {
-      "url": "http://localhost:3000"
-    }
-  ],
-  "tags": [
-    {
-      "name": "Tasks",
-      "description": "Operations related to tasks"
+      "url": "http://localhost:3000",
+      "description": "Local development server"
     }
   ],
   "paths": {
     "/tasks": {
       "get": {
-        "tags": [
-          "Tasks"
-        ],        
         "summary": "Get all tasks",
         "responses": {
           "200": {
-            "description": "List of tasks",
+            "description": "List of all tasks",
             "content": {
               "application/json": {
                 "schema": {
@@ -40,36 +32,52 @@
         }
       },
       "post": {
-        "tags": [
-          "Tasks"
-        ],
         "summary": "Create a new task",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TaskInput"
+                "type": "object",
+                "required": ["title"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "Task description"
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "201": {
-            "description": "Task created"
+            "description": "Created task",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Title is required"
           }
         }
       }
     },
     "/tasks/{id}": {
       "get": {
-        "tags": [
-          "Tasks"
-        ],
         "summary": "Get a task by ID",
         "parameters": [
           {
-            "$ref": "#/components/parameters/TaskId"
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -89,13 +97,15 @@
         }
       },
       "put": {
-        "tags": [
-          "Tasks"
-        ],
-        "summary": "Update a task",
+        "summary": "Update a task by ID",
         "parameters": [
           {
-            "$ref": "#/components/parameters/TaskId"
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "requestBody": {
@@ -103,14 +113,29 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TaskInput2"
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "done": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Task updated"
+            "description": "Task updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
           },
           "404": {
             "description": "Task not found"
@@ -118,13 +143,15 @@
         }
       },
       "delete": {
-        "tags": [
-          "Tasks"
-        ],
-        "summary": "Delete a task",
+        "summary": "Delete a task by ID",
         "parameters": [
           {
-            "$ref": "#/components/parameters/TaskId"
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -139,56 +166,21 @@
     }
   },
   "components": {
-    "parameters": {
-      "TaskId": {
-        "name": "id",
-        "in": "path",
-        "required": true,
-        "schema": {
-          "type": "integer"
-        }
-      }
-    },
     "schemas": {
       "Task": {
         "type": "object",
-        "required": ["id", "title", "done"],
         "properties": {
           "id": {
             "type": "integer",
-            "example": 1
+            "description": "Task ID"
           },
           "title": {
             "type": "string",
-            "example": "test"
-          },
-          "done": {
-            "type": "boolean",
-            "example": false
-          }
-        }
-      },
-      "TaskInput": {
-        "type": "object",
-        "required": ["title"],
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "test"
-          }
-        }
-      },
-      "TaskInput2": {
-        "type": "object",
-        "required": ["title"],
-        "properties": {
-          "title": {
-            "type": "string",
-            "example": "test"
+            "description": "Task description"
           },
           "done": {
             "type": "boolean",
-            "example": false
+            "description": "Task completion status"
           }
         }
       }

@@ -61,3 +61,11 @@ Response:
 Que - After creating or updating a task, when we restart the server, the updated task data is lost. why ?
 
 Ans - The task data created or updated using routes are not persisted in permanent storages like database or disk whereas it stores in temporary memory of system for accessing while server is running which get cleaned up when server is stopped.
+
+## AI vs me
+
+- ai version used commonjs modules whereas i am using es modules which ai not able to handle on its own.
+- I used res.send() to return the response to the client, but ai used res.json() to return the response to the client which i think is better.
+- ai version handles title and id validation more efficiently
+- ai version handles updating a task by ID more efficiently with more simpler but effective conditional checks.
+- ai version generalized the error handling, it keeps returning 404 error in each route which is not ideal, whereas i used descriptive error messages and status codes to handle errors more effectively which tells client what went wrong.
