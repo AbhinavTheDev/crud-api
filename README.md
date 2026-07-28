@@ -55,3 +55,9 @@ Response:
   } 
 ]
 ```
+
+---
+
+Que - After creating or updating a task, when we restart the server, the updated task data is lost. why ?
+
+Ans - The task data created or updated using routes are not persisted in permanent storages like database or disk whereas it stores in temporary memory of system for accessing while server is running which get cleaned up when server is stopped.

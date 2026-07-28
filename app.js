@@ -41,6 +41,20 @@ app.get('/health', (req, res) => {
 })
 
 app.get('/tasks', (req, res) => {
+  const { done, search } = req.query;
+
+  if (done === 'true') {
+    return res.status(200).send(data.filter(obj => obj.done))
+  }
+
+  if (done === 'false') {
+    return res.status(200).send(data.filter(obj => !obj.done))
+  }
+
+  if (search) {
+    return res.status(200).send(data.filter(obj => obj.title.includes(search)))
+  }
+
   return res.status(200).send(data)
 })
 
@@ -123,6 +137,43 @@ app.delete('/tasks/:id', (req, res) => {
       "error": `Task ${id} not found`
     });
   }
+})
+
+app.post('/reset', (req, res) => {
+  const oldData = [
+    {
+      "id": 1,
+      "title": "Read a book",
+      "done": false
+    },
+    {
+      "id": 2,
+      "title": "Write code",
+      "done": false
+    },
+    {
+      "id": 3,
+      "title": "Go for walk",
+      "done": false
+    }
+  ]
+
+  data = oldData;
+  return res.status(200).send({
+    "message": "Data reset successfully"
+  });
+})
+
+app.get('/stats', (req, res) => {
+  const total = data.length;
+  const completed = data.filter(obj => obj.done).length;
+  const pending = total - completed;
+
+  return res.status(200).send({
+    "total": total,
+    "done": completed,
+    "open": pending
+  });
 })
 
 app.listen(port, () => {
