@@ -80,6 +80,50 @@ app.post('/tasks', (req, res) => {
   })
 })
 
+app.put('/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+  const { title, done } = req.body;
+
+  if (typeof done === 'string') return done.toLowerCase() === 'true';
+
+  if (id >= 1 && id <= data.length) {
+    const task = data.find(obj => obj.id === id)
+    if ((title && title != "") && typeof (done) === "boolean") {
+      task.title = title;
+      task.done = done;
+      return res.status(200).send(task);
+    } else if (title && title != "") {
+      task.title = title;
+      return res.status(200).send(task);
+    } else if (typeof(done) === "boolean") {
+      task.done = done;
+      return res.status(200).send(task);
+    } else {
+      return res.status(400).send({
+        "error": "Empty/Invalid body"
+      })
+    }
+  } else {
+    return res.status(404).send({
+      "error": `data of id: ${id} is not available.`
+    })
+  }
+})
+
+app.delete('/tasks/:id', (req, res) => {
+  const id = Number(req.params.id);
+
+  if (id >= 1 && id <= data.length) {
+    data = data.filter(obj => obj.id !== id);
+    return res.status(204).send({});
+  } else {
+    return res.status(404).send({
+      "error": `Task ${id} not found`
+    });
+  }
+})
+
+
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
 });
