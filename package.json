@@ -1,0 +1,30 @@
+{
+  "name": "crud-api",
+  "version": "1.0.0",
+  "description": "CRUD API in express js",
+  "keywords": [
+    "CRUD",
+    "Expressjs",
+    "API",
+    "Development",
+    "Backend"
+  ],
+  "homepage": "https://github.com/abhinavthedev/crud-api#readme",
+  "bugs": {
+    "url": "https://github.com/abhinavthedev/crud-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhinavthedev/crud-api.git"
+  },
+  "license": "MIT",
+  "author": "AbhinavTheDev",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
