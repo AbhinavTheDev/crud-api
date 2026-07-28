@@ -23,6 +23,9 @@ let data = [
   }
 ]
 
+app.use(express.json());
+app.use(express.urlencoded({ extended: true, limit: "16kb" }))
+
 app.get('/', (req, res) => {
   return res.status(200).send({
     "name": "Task API", "version": "1.0", "endpoints": ["/tasks"]
@@ -53,6 +56,27 @@ app.get('/tasks/:id', (req, res) => {
 
   return res.status(404).send({
     "error": `Task ${id} not found`
+  })
+})
+
+app.post('/tasks', (req, res) => {
+  const { title } = req.body;
+
+  let lastTaskId = data.length;
+
+  if (title && title != "") {
+    const task = {
+      "id": lastTaskId + 1,
+      "title": title,
+      "done": false
+    }
+    data.push(task)
+
+    return res.status(201).send(task);
+  }
+
+  return res.status(400).send({
+    "error": "Title is missing or empty. Kindly provide title to create a post request."
   })
 })
 
