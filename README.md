@@ -61,3 +61,24 @@ Response:
 Que - After creating or updating a task, when we restart the server, the updated task data is lost. why ?
 
 Ans - The task data created or updated using routes are not persisted in permanent storages like database or disk whereas it stores in temporary memory of system for accessing while server is running which get cleaned up when server is stopped.
+
+## AI vs me
+
+prompt:
+```prompt
+Create a express js task management server in @app.js file, Use 3000 port, create in memory data list with three task objects, each containing id: number, title: task description string, done: status of task in boolean values - true/false. create five endpoints, 
+
+get - /tasks - return all tasks list
+post - /tasks - create a new task in task list getting only title in request body and adding id num following list order and done as false on your own.
+get - /tasks/:id - get one task by an ID of task
+put - /tasks/:id - updated task of that id with title and done as request payload
+delete - /tasks/:id - delete task of that id
+
+After full implementations, create a minimal and simple and precise openapi documentation in @openapi.json
+```
+
+- ai version used commonjs modules whereas i am using es modules which ai not able to handle on its own.
+- I used res.send() to return the response to the client, but ai used res.json() to return the response to the client which i think is better.
+- ai version handles title and id validation more efficiently
+- ai version handles updating a task by ID more efficiently with more simpler but effective conditional checks.
+- ai version generalized the error handling, it keeps returning 404 error in each route which is not ideal, whereas i used descriptive error messages and status codes to handle errors more effectively which tells client what went wrong.
