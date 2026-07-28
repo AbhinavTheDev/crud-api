@@ -1,5 +1,6 @@
 import express from 'express';
-
+import swaggerUi from 'swagger-ui-express';
+import swaggerDocument from './openapi.json' with { type: 'json' };
 
 const app = express()
 const port = 3000
@@ -25,6 +26,7 @@ let data = [
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true, limit: "16kb" }))
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))
 
 app.get('/', (req, res) => {
   return res.status(200).send({
@@ -122,7 +124,6 @@ app.delete('/tasks/:id', (req, res) => {
     });
   }
 })
-
 
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
