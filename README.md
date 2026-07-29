@@ -58,8 +58,7 @@ Response:
 
 ---
 
-Que - After creating or updating a task, when we restart the server, the updated
-task data is lost. why ?
+## Que - After creating or updating a task, when we restart the server, the updated task data is lost. why ?
 
 Ans - The task data created or updated using routes are not persisted in
 permanent storages like database or disk whereas it stores in temporary memory
@@ -94,10 +93,12 @@ After full implementations, create a minimal and simple and precise openapi docu
   status codes to handle errors more effectively which tells client what went
   wrong.
 
-## SQL Stage
+## SQL
+
+<img src="./sqlbrowser.png" alt="sqlbrowser-ss">
 
 - query: `SELECT * FROM tasks WHERE id = 99` 
-- result: `undefined`
+- result: ``
 
 - It returns all availabe rows of id 99 but as it is not available in db so it returns undefined.
 
@@ -105,11 +106,12 @@ After full implementations, create a minimal and simple and precise openapi docu
 - result:
 
 ```
-[
-  { id: 1, title: 'Read a book', done: 0 },
-  { id: 2, title: 'Write code', done: 0 },
-  { id: 3, title: 'Go for walk', done: 0 }
-]
+1	Read a book	0
+2	Write code	0
+3	Go for walk	0
 ```
 
 - It returns all values from db tasks table.
+
+## Que: Why SQLite was chosen, where database file lives ?
+Ans:  We are handling structured data throughout our application that's why sql is most efficient options as it handles tabular data in most efficient manner. To use sql, we can opt for various databases like postgresql, mysql, oracle etc. but all of them required heavy installation of drivers or setup. Whereas SQLite works on device with single file. Hence, we works on a single db file `tasks.db` which lives on root of project. 
