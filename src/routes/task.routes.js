@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { addNewTask, getAllTasks, getSingleTask } from "../controllers/task.controller.js";
+import { addNewTask, deleteTask, getAllTasks, getSingleTask, updateTask } from "../controllers/task.controller.js";
 
 
 const router = Router();
@@ -10,5 +10,7 @@ router.route('/tasks')
 
 router.route('/tasks/:id')
     .get(getSingleTask)
+    .put(updateTask)
+    .delete(deleteTask)
 
-export default router ;
+export default router;
