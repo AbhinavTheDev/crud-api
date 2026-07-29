@@ -1,9 +1,8 @@
 import express from 'express';
 import swaggerUi from 'swagger-ui-express';
-import swaggerDocument from './openapi.json' with { type: 'json' };
+import swaggerDocument from '../openapi.json' with { type: 'json' };
 
 const app = express()
-const port = 3000
 
 // in-memory list of task objects
 let data = [
@@ -176,6 +175,4 @@ app.get('/stats', (req, res) => {
   });
 })
 
-app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
-});
+export { app };

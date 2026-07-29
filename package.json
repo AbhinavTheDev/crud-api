@@ -18,13 +18,15 @@
     "url": "git+https://github.com/abhinavthedev/crud-api.git"
   },
   "license": "MIT",
-  "author": "AbhinavTheDev",
+  "author": "Abhinav",
   "type": "module",
-  "main": "app.js",
+  "main": "index.js",
   "scripts": {
-    "dev": "node app.js"
+    "dev": "node src/index.js"
   },
   "dependencies": {
+    "better-sqlite3": "^13.0.2",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "swagger-ui-express": "^5.0.1"
   }
