@@ -30,14 +30,16 @@ const getDB = () => {
 CREATE TABLE IF NOT EXISTS tasks (
     id INTEGER PRIMARY KEY,
     title TEXT NOT NULL,
-    done INTEGER NOT NULL DEFAULT 0
+    done INTEGER NOT NULL DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
 `);
 
         // Only insert default data if the table is empty
         const { count } = db.prepare('SELECT COUNT(*) AS count FROM tasks').get();
         if (count === 0) {
-            const insert = db.prepare('INSERT INTO tasks (title, done) VALUES (?, ?)');
+            const insert = db.prepare('INSERT INTO tasks (title, done, created_at, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)');
             const insertMany = db.transaction((tasks) => {
                 for (const t of tasks) insert.run(t.title, t.done);
             });

@@ -115,3 +115,6 @@ After full implementations, create a minimal and simple and precise openapi docu
 
 ## Que: Why SQLite was chosen, where database file lives ?
 Ans:  We are handling structured data throughout our application that's why sql is most efficient options as it handles tabular data in most efficient manner. To use sql, we can opt for various databases like postgresql, mysql, oracle etc. but all of them required heavy installation of drivers or setup. Whereas SQLite works on device with single file. Hence, we works on a single db file `tasks.db` which lives on root of project. 
+
+## Que - What happen if we change a database table shape
+Ans: we need to update our whole database to follow or fill up new shape. Otherwise need to start a new database with new table shape.

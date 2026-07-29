@@ -43,7 +43,7 @@ const addNewTask = (req, res) => {
 
     if (title && title != "") {
         // insert task in db and return whole task row in response
-        const insert = db.prepare(`INSERT INTO tasks (title) VALUES (?)`);
+        const insert = db.prepare(`INSERT INTO tasks (title, created_at, updated_at) VALUES (?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`);
         const info = insert.run(title);
         const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid);
 
@@ -59,28 +59,32 @@ const updateTask = (req, res) => {
     const id = Number(req.params.id);
     const { title, done } = req.body;
 
-    if (typeof done === 'string') return done.toLowerCase() === 'true';
+    if (typeof done === 'string') {
+        done = done.toLowerCase() === 'true';
+    }
+
+    const doneInt = done === true ? 1 : (done === false ? 0 : done);
 
     const check = db.prepare("SELECT * FROM tasks WHERE id = ?").get(id);
 
-    const update = db.prepare('UPDATE tasks SET title = ?, done = ? WHERE id = ?');
-    const updateDone = db.prepare('UPDATE tasks SET done = ? WHERE id = ?');
+    const update = db.prepare('UPDATE tasks SET title = ?, done = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?');
+    const updateDone = db.prepare('UPDATE tasks SET done = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?');
     const fetch = db.prepare('SELECT * FROM tasks WHERE id = ?');
 
     if (check) {
-        if ((title && title != "") && typeof (done) === "boolean") {
-            const info = update.run(title, done, id);
-            const task = fetch.get(info.lastInsertRowid);
+        if ((title && title != "") && (done === true || done === false)) {
+            const info = update.run(title, doneInt, id);
+            const task = fetch.get(id);
 
             return res.status(200).json(task);
         } else if (title && title != "") {
-            const info = update.run(title, false, id);
-            const task = fetch.get(info.lastInsertRowid);
+            const info = update.run(title, 0, id);
+            const task = fetch.get(id);
 
             return res.status(200).json(task);
-        } else if (typeof (done) === "boolean") {
-            const info = updateDone.run(done, id);
-            const task = fetch.get(info.lastInsertRowid);
+        } else if (done === true || done === false) {
+            const info = updateDone.run(doneInt, id);
+            const task = fetch.get(id);
 
             return res.status(200).json(task);
         } else {
