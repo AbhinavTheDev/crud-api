@@ -1,11 +1,12 @@
 import { Router } from "express";
-import { getAllTasks, getSingleTask } from "../controllers/task.controller.js";
+import { addNewTask, getAllTasks, getSingleTask } from "../controllers/task.controller.js";
 
 
 const router = Router();
 
 router.route('/tasks')
     .get(getAllTasks)
+    .post(addNewTask)
 
 router.route('/tasks/:id')
     .get(getSingleTask)

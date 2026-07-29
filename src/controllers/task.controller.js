@@ -38,7 +38,25 @@ const getSingleTask = (req, res) => {
     })
 }
 
+const addNewTask = (req, res) => {
+    const { title } = req.body;
+
+    if (title && title != "") {
+        // insert task in db and return whole task row in response
+        const insert = db.prepare(`INSERT INTO tasks (title) VALUES (?)`);
+        const info = insert.run(title);
+        const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid);
+
+        return res.status(201).json(task);
+    }
+
+    return res.status(400).json({
+        "error": "Title is missing or empty. Kindly provide title to create a post request."
+    })
+}
+
 export {
     getAllTasks,
     getSingleTask,
+    addNewTask
 };
