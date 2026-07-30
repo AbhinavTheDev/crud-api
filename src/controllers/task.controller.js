@@ -8,18 +8,6 @@ const getAllTasks = asyncHandler(async (req, res) => {
 
     const data = await db.query('SELECT * FROM tasks');
 
-    // if (done === 'true') {
-    //     return res.status(200).json(data.filter(obj => obj.done))
-    // }
-
-    // if (done === 'false') {
-    //     return res.status(200).json(data.filter(obj => !obj.done))
-    // }
-
-    // if (search) {
-    //     return res.status(200).json(data.filter(obj => obj.title.includes(search)))
-    // }
-
     return res.status(200).json(data.rows)
 })
 
@@ -39,55 +27,44 @@ const getSingleTask = asyncHandler(async (req, res) => {
     })
 })
 
-const addNewTask = (req, res) => {
+const addNewTask = asyncHandler(async (req, res) => {
     const { title } = req.body;
 
     if (title && title != "") {
         // insert task in db and return whole task row in response
-        const insert = db.prepare(`INSERT INTO tasks (title, created_at, updated_at) VALUES (?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)`);
-        const info = insert.run(title);
-        const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(info.lastInsertRowid);
+        const task = await db.query('INSERT INTO tasks (title, done) VALUES ($1, $2) RETURNING *', [title, false]);
 
-        return res.status(201).json(task);
+        return res.status(201).json(task.rows[0]);
     }
 
     return res.status(400).json({
         "error": "Title is missing or empty. Kindly provide title to create a post request."
     })
-}
+})
 
-const updateTask = (req, res) => {
+const updateTask = asyncHandler(async (req, res) => {
     const id = Number(req.params.id);
     const { title, done } = req.body;
 
     if (typeof done === 'string') {
         done = done.toLowerCase() === 'true';
     }
+    
+    const check = await db.query('SELECT * FROM tasks WHERE id = $1', [id]);
 
-    const doneInt = done === true ? 1 : (done === false ? 0 : done);
-
-    const check = db.prepare("SELECT * FROM tasks WHERE id = ?").get(id);
-
-    const update = db.prepare('UPDATE tasks SET title = ?, done = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?');
-    const updateDone = db.prepare('UPDATE tasks SET done = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?');
-    const fetch = db.prepare('SELECT * FROM tasks WHERE id = ?');
-
-    if (check) {
+    if (check.rows.length > 0) {
         if ((title && title != "") && (done === true || done === false)) {
-            const info = update.run(title, doneInt, id);
-            const task = fetch.get(id);
-
-            return res.status(200).json(task);
+            const update = await db.query('UPDATE tasks SET title = $1, done = $2, updated_at = NOW() WHERE id = $3 RETURNING *', [title, done, id]);
+            
+            return res.status(200).json(update.rows[0]);
         } else if (title && title != "") {
-            const info = update.run(title, 0, id);
-            const task = fetch.get(id);
-
-            return res.status(200).json(task);
+            const updateTitle = await db.query('UPDATE tasks SET title = $1, done = $2, updated_at = NOW() WHERE id = $3 RETURNING *', [title, false, id]);
+            
+            return res.status(200).json(updateTitle.rows[0]);
         } else if (done === true || done === false) {
-            const info = updateDone.run(doneInt, id);
-            const task = fetch.get(id);
+            const updateDone = await db.query('UPDATE tasks SET done = $1, updated_at = NOW() WHERE id = $2 RETURNING *', [done, id]);
 
-            return res.status(200).json(task);
+            return res.status(200).json(updateDone.rows[0]);
         } else {
             return res.status(400).json({
                 "error": "Empty/Invalid body"
@@ -98,24 +75,21 @@ const updateTask = (req, res) => {
             "error": `data of id: ${id} is not available.`
         })
     }
+})
 
-}
-
-const deleteTask = (req, res) => {
+const deleteTask = asyncHandler(async(req, res) => {
     const id = Number(req.params.id);
 
-    const query = db.prepare('DELETE FROM tasks WHERE id = ?');
+    const deleteQuery = await db.query('DELETE FROM tasks WHERE id = $1', [id]);
 
-    const info = query.run(id);
-
-    if (info.changes === 0) {
+    if (deleteQuery.rowCount === 1) {
+        return res.status(204).json({});
+    } else {
         return res.status(404).json({
             "error": `Task ${id} not found`
         });
-    } else {
-        return res.status(204).json({});
     }
-}
+})
 
 export {
     getAllTasks,
