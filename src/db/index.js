@@ -42,14 +42,5 @@ CREATE TABLE IF NOT EXISTS tasks (
     }
 }
 
-const query = (text, params) => {
-    const pool = setupDB();
-    if (!pool) {
-        console.error('Database connection is not established. Cannot execute query.');
-        return Promise.reject(new Error('Database connection is not established.'));
-    }
-    return pool.query(text, params);
-}
 
-export { query };
 export default setupDB;

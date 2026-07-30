@@ -1,42 +1,43 @@
-import getDB from "../db/index.js";
+import setupDB from "../db/index.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
 
-const db = getDB();
+const db = await setupDB();
 
-const getAllTasks = (req, res) => {
+const getAllTasks = asyncHandler(async (req, res) => {
     const { done, search } = req.query;
 
-    const data = db.prepare('SELECT id, title, done FROM tasks ORDER BY id').all();
+    const data = await db.query('SELECT * FROM tasks');
 
-    if (done === 'true') {
-        return res.status(200).json(data.filter(obj => obj.done))
-    }
+    // if (done === 'true') {
+    //     return res.status(200).json(data.filter(obj => obj.done))
+    // }
 
-    if (done === 'false') {
-        return res.status(200).json(data.filter(obj => !obj.done))
-    }
+    // if (done === 'false') {
+    //     return res.status(200).json(data.filter(obj => !obj.done))
+    // }
 
-    if (search) {
-        return res.status(200).json(data.filter(obj => obj.title.includes(search)))
-    }
+    // if (search) {
+    //     return res.status(200).json(data.filter(obj => obj.title.includes(search)))
+    // }
 
-    return res.status(200).json(data)
-}
+    return res.status(200).json(data.rows)
+})
 
-const getSingleTask = (req, res) => {
+const getSingleTask = asyncHandler(async (req, res) => {
     const { id } = req.params;
 
     const Id = parseInt(id, 10);
 
-    const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(Id);
+    const task = await db.query('SELECT * FROM tasks WHERE id = $1', [Id]);
 
-    if (task != undefined) {
-        return res.status(200).json(task);
+    if (task.rows.length > 0) {
+        return res.status(200).json(task.rows);
     }
 
     return res.status(404).json({
         "error": `Task ${id} not found`
     })
-}
+})
 
 const addNewTask = (req, res) => {
     const { title } = req.body;
