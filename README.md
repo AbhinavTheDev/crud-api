@@ -6,6 +6,15 @@ A RESTful API for managing tasks.
 
 ## Installation
 
+### Locally
+
+copy example env to `.env' with your database url
+
+```bash
+cp .env.example .env
+```
+- ensure .env contains valid DATABASE_URL
+
 ```bash
 npm install
 ```
@@ -15,6 +24,23 @@ npm install
 ```bash
 npm run dev
 ```
+
+- Your api server is running on `http://localhost:3000`
+
+### With Docker
+
+copy example env to `.env' with your database url
+
+```bash
+cp .env.example .env
+```
+- ensure .env contains valid DATABASE_URL
+
+```
+docker compose up
+```
+
+- Your api server is running on `http://localhost:3000`
 
 ## API Documentation
 
