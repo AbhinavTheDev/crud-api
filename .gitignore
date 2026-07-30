@@ -1,5 +1,6 @@
-node_modules
+node_modules/
 package-lock.json
 *.db-wal
 *.db-shm
 .env
+.env.local
