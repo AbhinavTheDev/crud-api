@@ -6,7 +6,8 @@ const setupSupabase = async () => {
         console.log('Supabase client created successfully');
         return client;
     } catch (error) {
-        console.error('Error setting up Supabase:', error)
+        console.error('Error setting up Supabase:', error);
+        throw error;
     }
 }
 

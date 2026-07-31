@@ -8,8 +8,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true, limit: "16kb" }))
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))
 
+import authRouter from './routes/auth.routes.js'
 import taskRouter from './routes/task.routes.js'
 
+app.use('/auth', authRouter);
 app.use('/', taskRouter);
 
 export { app };

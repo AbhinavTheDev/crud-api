@@ -1,7 +1,6 @@
 import { Router } from "express";
 import { addNewTask, deleteTask, getAllTasks, getSingleTask, updateTask } from "../controllers/task.controller.js";
 
-
 const router = Router();
 
 router.route('/tasks')

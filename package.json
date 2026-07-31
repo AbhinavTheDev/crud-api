@@ -22,7 +22,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "node src/index.js"
+    "dev": "node -r dotenv/config --experimental-json-modules src/index.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.111.0",
