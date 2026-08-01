@@ -1,4 +1,4 @@
-<img src="./swagger-ui.png" alt="api-docs-screenshot" />
+<img src="./swagger-ui-2.png" alt="api-docs-screenshot" />
 
 # Task Management API
 
