@@ -15,14 +15,10 @@ const signupUser = asyncHandler(async (req, res) => {
             password: password
         });
         if (error) {
-            console.log('\n Signup Error \n');
-            console.log(error);
             return res.status(400).json({
                 "error": "Error occurred while signing up."
             });
         }
-        console.log('\n Signup data \n');
-        console.log(data);
         return res.status(201).json(data.user);
     }
 })
@@ -39,14 +35,10 @@ const loginUser = asyncHandler(async (req, res) => {
             password: password
         })
         if (error) {
-            console.log('\n Login Error \n');
-            console.log(error);
             return res.status(401).json({
                 "error": "Invalid login credentials."
             });
         }
-        console.log('\n Login data \n');
-        console.log(data);
         return res.status(200).json({
             "access_token": data.session.access_token,
             "refresh_token": data.session.refresh_token
