@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { loginUser, signupUser } from "../controllers/auth.controller.js";
+import { loginUser, logoutUser, signupUser } from "../controllers/auth.controller.js";
+import { verifyJWT } from "../middlewares/auth.middleware.js";
 
 const router = Router();
 
@@ -8,5 +9,8 @@ router.route('/signup')
 
 router.route('/login')
     .post(loginUser)
+
+router.route('/logout')
+    .post(verifyJWT, logoutUser)
 
 export default router;

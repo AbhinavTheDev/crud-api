@@ -46,7 +46,20 @@ const loginUser = asyncHandler(async (req, res) => {
     }
 })
 
+const logoutUser = asyncHandler(async (req, res) => {
+    const { error } = await supabase.auth.signOut();
+
+    if (!error) {
+        return res.status(204).json({})
+    }
+
+    return res.status(500).json({
+        "error": "Error occurred while logging out."
+    })
+})
+
 export {
     signupUser,
-    loginUser
+    loginUser,
+    logoutUser
 }
