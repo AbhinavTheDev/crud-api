@@ -8,18 +8,16 @@ A RESTful API for managing tasks.
 
 ### Locally
 
-copy example env to `.env' with your database url
+copy example env to `.env' and add your own environment variables.
 
 ```bash
 cp .env.example .env
 ```
-- ensure .env contains valid DATABASE_URL
+- ensure .env contains valid variables of DATABASE and Supabase
 
 ```bash
 npm install
 ```
-
-## Usage
 
 ```bash
 npm run dev
@@ -29,12 +27,12 @@ npm run dev
 
 ### With Docker
 
-copy example env to `.env' with your database url
+copy example env to `.env' and add your own environment variables.
 
 ```bash
 cp .env.example .env
 ```
-- ensure .env contains valid DATABASE_URL
+- ensure .env contains valid variables of DATABASE and Supabase
 
 ```
 docker compose up
@@ -44,13 +42,13 @@ docker compose up
 
 ## API Documentation
 
-| Method | Endpoint   | Description         |
-| ------ | ---------- | ------------------- |
-| GET    | /tasks     | Get all tasks       |
-| POST   | /tasks     | Create a new task   |
-| GET    | /tasks/:id | Get a task by ID    |
-| PUT    | /tasks/:id | Update a task by ID |
-| DELETE | /tasks/:id | Delete a task by ID |
+| Method | Endpoint   | Require Auth | Description         |
+| ------ | ---------- | ----------- | ------------------- |
+| GET    | /tasks     | No | Get all tasks       |
+| POST   | /tasks     | No | Create a new task   |
+| GET    | /tasks/:id | No | Get a task by ID    |
+| PUT    | /tasks/:id | No | Update a task by ID |
+| DELETE | /tasks/:id | No | Delete a task by ID |
 
 ## Example
 
