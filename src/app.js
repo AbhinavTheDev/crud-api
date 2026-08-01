@@ -10,8 +10,10 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))
 
 import authRouter from './routes/auth.routes.js'
 import taskRouter from './routes/task.routes.js'
+import gatesRouter from './routes/gates.routes.js'
 
 app.use('/auth', authRouter);
+app.use('/', gatesRouter);
 app.use('/', taskRouter);
 
 export { app };
